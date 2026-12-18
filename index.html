@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#202c43">
+  <title>V-Music</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="player-shell">
+    <header class="titlebar">
+      <div class="brand-mark">V</div>
+      <div class="titlebar-title">V-MUSIC <span>• CLASSIC PLAYER</span></div>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Смени темата" title="Смени темата">🌙</button>
+      <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
+    </header>
+
+    <section class="display-panel">
+      <div class="display-top">
+        <div class="play-state" id="playState">▶ READY</div>
+        <div class="time-display" id="timeDisplay">00:00</div>
+        <div class="display-meta">
+          <span>V-MUSIC PLAYER</span>
+          <span id="trackFormat">LOCAL AUDIO</span>
+        </div>
+        <div class="visualizer" aria-hidden="true">
+          <b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b>
+        </div>
+      </div>
+      <div class="track-title" id="nowPlaying">V-MUSIC — READY TO PLAY</div>
+    </section>
+
+    <section class="seek-row">
+      <span class="tiny-label">00:00</span>
+      <input id="seekBar" class="range seek" type="range" min="0" max="1000" value="0" aria-label="Позиция в песента">
+      <span class="tiny-label" id="durationDisplay">00:00</span>
+    </section>
+
+    <section class="controls-row" aria-label="Контроли на плеъра">
+      <div class="transport">
+        <button id="prevBtn" class="control-btn" title="Предишна песен" aria-label="Предишна песен">⏮️</button>
+        <button id="playBtn" class="control-btn play-btn" title="Пусни" aria-label="Пусни">▶️</button>
+        <button id="stopBtn" class="control-btn" title="Стоп" aria-label="Стоп">⏹️</button>
+        <button id="nextBtn" class="control-btn" title="Следваща песен" aria-label="Следваща песен">⏭️</button>
+      </div>
+      <div class="volume-area">
+        <span class="volume-icon">🔊</span>
+        <input id="volumeBar" class="range volume" type="range" min="0" max="100" value="75" aria-label="Сила на звука">
+        <span class="volume-value" id="volumeValue">75%</span>
+      </div>
+    </section>
+
+    <section class="playlist-panel">
+      <div class="playlist-heading">
+        <div>
+          <span class="playlist-kicker">YOUR MUSIC</span>
+          <h1>Плейлист <span id="trackCount">(0)</span></h1>
+        </div>
+        <label class="add-button" for="fileInput">➕ Добави песни</label>
+        <input id="fileInput" type="file" accept="audio/*" multiple hidden>
+      </div>
+      <div class="playlist-columns"><span># / ПЕСЕН</span><span>ВРЕМЕТРАЕНЕ</span><span></span></div>
+      <ol id="playlist" class="playlist-list">
+        <li class="empty-state">Тук ще се появят добавените от теб песни.</li>
+      </ol>
+      <div class="playlist-footer">
+        <span id="libraryStatus">Библиотеката е готова</span>
+        <button id="clearBtn" class="text-button">Изчисти списъка</button>
+      </div>
+    </section>
+
+    <footer class="statusbar">
+      <span><i class="status-dot"></i> LOCAL LIBRARY</span>
+      <span>V-MUSIC <b>v1.0</b></span>
+    </footer>
+    <audio id="audioPlayer" preload="metadata"></audio>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
